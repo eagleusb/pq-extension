@@ -5,7 +5,7 @@ A Firefox desktop toolbar badge for the current page’s TLS version. Green mean
 ## Try it in Firefox
 
 1. Download the packaged XPI or build it with `bun run package` (run `bun install --frozen-lockfile` first).
-2. In Firefox 162 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.3.xpi`. Firefox removes the temporary installation on restart.
+2. In Firefox 151 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.4.xpi`. Firefox removes the temporary installation on restart.
 3. Reload an HTTPS page. Compare the popup’s version and cipher with Firefox’s Page Info → Security. Open another site in a second tab to check that each badge follows its own page.
 4. Try plain HTTP, a redirected page, and an internal page such as `about:preferences`. For an HTTP test, confirm that Firefox actually stayed on HTTP.
 
@@ -17,6 +17,6 @@ The background page inspects top-level HTTP(S) requests, keeping only the curren
 
 ## Development
 
-PQC targets the current Firefox desktop release. Review the minimum version and test on the current major for each release.
+PQC supports Firefox desktop majors that were current on the stable channel at any point in the preceding six calendar months. For each PQC release, set the manifest minimum to the major that was current on the cutoff date and test the packaged XPI on that major and the latest stable major. For the December 10, 2026 build, the June 10 cutoff gives a support range of Firefox 151 through 162.
 
 Edit the browser-native modules under `src/`. Use Bun 1.4.5 for dependency management and tasks. Run `bun test` for classification and navigation regression tests. Run `bun run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
