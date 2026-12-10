@@ -53,13 +53,14 @@ browser.webRequest.onHeadersReceived.addListener(async ({ tabId, requestId, url 
 browser.webNavigation.onCommitted.addListener(({ tabId, frameId, url }) => {
   if (frameId !== 0) return;
   const request = pending.get(tabId);
-  pending.delete(tabId);
+  const matches = request?.url === pageUrl(url);
+  if (matches) pending.delete(tabId);
   if (!/^https?:/.test(url)) {
     display(tabId, null);
     return;
   }
-  const matches = request?.url === pageUrl(url);
-  display(tabId, (matches && request.connection) || describeConnection(url));
+  const connection = matches ? request.connection : null;
+  display(tabId, connection ?? describeConnection(url));
 });
 
 browser.webRequest.onErrorOccurred.addListener(({ tabId, requestId }) => {

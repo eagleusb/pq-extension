@@ -88,3 +88,15 @@ test("failed, restricted and unobserved loads clear previous details", async () 
   browser.tabs.onRemoved.listener(1);
   assert.equal(await read(1), null);
 });
+
+test("an unrelated commit leaves the next page's pending TLS details available", async () => {
+  const earlier = request(5, "earlier", "https://earlier.test/");
+  const next = request(5, "next", "https://next.test/");
+  network.getSecurityInfo = async () => info;
+  await receive(next);
+  navigation.onCommitted.listener(earlier);
+  assert.equal((await read(5)).version, null);
+  navigation.onCommitted.listener(next);
+  assert.equal((await read(5)).hostname, "next.test");
+  assert.equal((await read(5)).version, "1.3");
+});

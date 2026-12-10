@@ -1,36 +1,23 @@
+// Firefox names these algorithms in nsNSSCallbacks.cpp and EnabledSignatureSchemes.h.
 const KEY_EXCHANGE = {
-  Yes: [
-    "mlkem768x25519", "X25519MLKEM768", "SecP256r1MLKEM768",
-    "SecP384r1MLKEM1024", "ML-KEM-1024", "xyber768d00",
-  ],
-  No: [
-    "x25519", "x448", "P256", "P384", "P521", "secp256r1", "secp384r1",
-    "secp521r1", "FF 2048", "FF 3072", "ffdhe2048", "ffdhe3072",
-  ],
+  Yes: ["mlkem768x25519", "secp256r1mlkem768", "secp384r1mlkem1024", "mlkem1024", "xyber768d00"],
+  No: ["x25519", "P256", "P384", "P521", "FF 2048", "FF 3072"],
 };
 
 const SIGNATURE = {
   Yes: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"],
   No: [
-    "ECDSA-P256-SHA256", "ECDSA-P384-SHA384", "ECDSA-P521-SHA512",
-    "ecdsa_secp256r1_sha256", "ecdsa_secp384r1_sha384", "ecdsa_secp521r1_sha512",
-    "ECDSA-SHA1", "Ed25519", "Ed448",
+    "ECDSA-P256-SHA256", "ECDSA-P384-SHA384", "ECDSA-P521-SHA512", "ECDSA-SHA1",
     "RSA-PSS-SHA256", "RSA-PSS-SHA384", "RSA-PSS-SHA512",
-    "rsa_pss_rsae_sha256", "rsa_pss_rsae_sha384", "rsa_pss_rsae_sha512",
     "RSA-PKCS1-SHA1", "RSA-PKCS1-SHA1MD5", "RSA-PKCS1-SHA256",
     "RSA-PKCS1-SHA384", "RSA-PKCS1-SHA512",
   ],
 };
 
-function normalizeName(name) {
-  return name.toLowerCase().replace(/[-_]/g, "");
-}
-
 function classify(name, algorithms) {
   if (!name) return "Unknown";
-  const key = normalizeName(name);
   for (const [answer, names] of Object.entries(algorithms)) {
-    if (names.some((alias) => normalizeName(alias) === key)) return `${answer} · ${name}`;
+    if (names.includes(name)) return `${answer} · ${name}`;
   }
   return `Unknown · ${name}`;
 }

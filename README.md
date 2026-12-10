@@ -5,7 +5,7 @@ A Firefox desktop toolbar badge for the current page’s TLS version. Green mean
 ## Try it in Firefox
 
 1. Download the packaged XPI or build it with `bun run package` (run `bun install --frozen-lockfile` first).
-2. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.2.xpi`. Firefox removes the temporary installation on restart.
+2. In Firefox 162 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.3.xpi`. Firefox removes the temporary installation on restart.
 3. Reload an HTTPS page. Compare the popup’s version and cipher with Firefox’s Page Info → Security. Open another site in a second tab to check that each badge follows its own page.
 4. Try plain HTTP, a redirected page, and an internal page such as `about:preferences`. For an HTTP test, confirm that Firefox actually stayed on HTTP.
 
@@ -16,5 +16,7 @@ The background page inspects top-level HTTP(S) requests, keeping only the curren
 **config** provides preference names to copy into Firefox’s configuration editor. Firefox exposes neither of these preference values through its standard extension APIs. A preference enables a capability. The popup reports the algorithms observed on the connection.
 
 ## Development
+
+PQC targets the current Firefox desktop release. Review the minimum version and test on the current major for each release.
 
 Edit the browser-native modules under `src/`. Use Bun 1.4.5 for dependency management and tasks. Run `bun test` for classification and navigation regression tests. Run `bun run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
