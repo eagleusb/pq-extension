@@ -4,7 +4,7 @@ for (const section of document.querySelectorAll("section")) {
     const feedback = document.querySelector("#feedback");
     try {
       await navigator.clipboard.writeText(name);
-      feedback.textContent = "Copied " + name;
+      feedback.textContent = `Copied ${name}`;
     } catch {
       feedback.textContent = "Select the preference name and copy it manually.";
     }

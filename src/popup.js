@@ -35,7 +35,10 @@ function renderCertificates([leaf, ...issuers]) {
 
 async function showConnection() {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-  const page = await browser.runtime.sendMessage({ type: "connection", tabId: tab.id });
+  const page = await browser.runtime.sendMessage({
+    type: "connection",
+    tabId: tab.id,
+  });
   if (!page) {
     document.querySelector("#status").textContent =
       "TLS details unavailable. Reload an HTTP or HTTPS page to inspect its connection.";
@@ -59,5 +62,6 @@ async function showConnection() {
 }
 
 showConnection().catch(() => {
-  document.querySelector("#status").textContent = "Unable to read this tab’s connection.";
+  document.querySelector("#status").textContent =
+    "Unable to read this tab’s connection.";
 });

@@ -1,6 +1,9 @@
 import { describeConnection, toolbarState } from "./security.js";
 
-const mainPages = { urls: ["http://*/*", "https://*/*"], types: ["main_frame"] };
+const mainPages = {
+  urls: ["http://*/*", "https://*/*"],
+  types: ["main_frame"],
+};
 const pending = new Map();
 const displayed = new Map();
 
@@ -25,30 +28,39 @@ function pageUrl(url) {
   return url.split("#")[0];
 }
 
-browser.webNavigation.onBeforeNavigate.addListener(({ tabId, frameId, url }) => {
-  if (frameId !== 0) return;
-  if (pending.get(tabId)?.url !== pageUrl(url)) pending.delete(tabId);
-  display(tabId, null);
-});
+browser.webNavigation.onBeforeNavigate.addListener(
+  ({ tabId, frameId, url }) => {
+    if (frameId !== 0) return;
+    if (pending.get(tabId)?.url !== pageUrl(url)) pending.delete(tabId);
+    display(tabId, null);
+  },
+);
 
 browser.webRequest.onBeforeRequest.addListener(({ tabId, requestId, url }) => {
   if (tabId < 0) return;
   pending.set(tabId, { requestId, url: pageUrl(url) });
 }, mainPages);
 
-browser.webRequest.onHeadersReceived.addListener(async ({ tabId, requestId, url }) => {
-  const request = pending.get(tabId);
-  if (request?.requestId !== requestId || request.url !== pageUrl(url)) return;
-  let info;
-  if (url.startsWith("https:")) {
-    try {
-      info = await browser.webRequest.getSecurityInfo(requestId, { certificateChain: true });
-    } catch {
-      // Firefox may have no handshake data for a cached response.
+browser.webRequest.onHeadersReceived.addListener(
+  async ({ tabId, requestId, url }) => {
+    const request = pending.get(tabId);
+    if (request?.requestId !== requestId || request.url !== pageUrl(url))
+      return;
+    let info;
+    if (url.startsWith("https:")) {
+      try {
+        info = await browser.webRequest.getSecurityInfo(requestId, {
+          certificateChain: true,
+        });
+      } catch {
+        // Firefox may have no handshake data for a cached response.
+      }
     }
-  }
-  request.connection = describeConnection(url, info);
-}, mainPages, ["blocking"]);
+    request.connection = describeConnection(url, info);
+  },
+  mainPages,
+  ["blocking"],
+);
 
 browser.webNavigation.onCommitted.addListener(({ tabId, frameId, url }) => {
   if (frameId !== 0) return;

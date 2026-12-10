@@ -1,5 +1,5 @@
-import assert from "node:assert/strict";
 import { test } from "bun:test";
+import assert from "node:assert/strict";
 
 function event() {
   return {
@@ -9,14 +9,23 @@ function event() {
   };
 }
 
-const info = { protocolVersion: "TLSv1.3", certificates: [{ subject: "CN=final.test" }] };
+const info = {
+  protocolVersion: "TLSv1.3",
+  certificates: [{ subject: "CN=final.test" }],
+};
 const network = {
-  onBeforeRequest: event(), onHeadersReceived: event(), onErrorOccurred: event(),
+  onBeforeRequest: event(),
+  onHeadersReceived: event(),
+  onErrorOccurred: event(),
   getSecurityInfo: async () => info,
 };
 const navigation = { onBeforeNavigate: event(), onCommitted: event() };
 globalThis.browser = {
-  browserAction: { setTitle() {}, setBadgeText() {}, setBadgeBackgroundColor() {} },
+  browserAction: {
+    setTitle() {},
+    setBadgeText() {},
+    setBadgeBackgroundColor() {},
+  },
   runtime: { onMessage: event() },
   tabs: { onRemoved: event() },
   webRequest: network,
@@ -61,7 +70,10 @@ test("only the committed redirect destination is exposed; tabs are isolated", as
 test("late TLS results cannot replace a newer navigation, even to the same URL", async () => {
   const old = request(3, "old", "https://reload.test/");
   let finish;
-  network.getSecurityInfo = () => new Promise((resolve) => { finish = resolve; });
+  network.getSecurityInfo = () =>
+    new Promise((resolve) => {
+      finish = resolve;
+    });
   navigation.onBeforeNavigate.listener(old);
   network.onBeforeRequest.listener(old);
   const headers = network.onHeadersReceived.listener(old);

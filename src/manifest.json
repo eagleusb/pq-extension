@@ -10,7 +10,13 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   },
-  "permissions": ["webRequest", "webRequestBlocking", "webNavigation", "http://*/*", "https://*/*"],
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "http://*/*",
+    "https://*/*"
+  ],
   "background": { "page": "background.html", "persistent": true },
   "icons": { "48": "icon.svg" },
   "browser_action": {

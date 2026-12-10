@@ -20,9 +20,12 @@ security.tls.enable_mldsa
 
    ```sh
    bun install --frozen-lockfile
+   bun run check
    bun test
    bun run package
    ```
+
+   Use `bun run lint` for linting alone and `bun run format` to apply formatting.
 
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `artifacts/PQC-0.1.4.xpi`. Reload an HTTPS page to inspect it.
 3. For each release, set the minimum to the Firefox desktop major that was stable six calendar months earlier. Test that major and the latest stable major (151 and 162 for PQC 0.1.4).
