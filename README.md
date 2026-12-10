@@ -17,4 +17,4 @@ The background page inspects top-level HTTP(S) requests, keeping only the curren
 
 ## Development
 
-Edit the browser-native modules under `src/`. Use Bun 1.3.11 for dependency management and tasks. Run `bun test` for classification and navigation regression tests. Run `bun run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
+Edit the browser-native modules under `src/`. Use Bun 1.4.5 for dependency management and tasks. Run `bun test` for classification and navigation regression tests. Run `bun run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
