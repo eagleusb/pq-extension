@@ -53,7 +53,7 @@ export function toolbarState(connection) {
   const gray = "#525866";
   if (!connection) return { text: "—", color: gray, title: "TLS details unavailable" };
   const { hostname, http, version, cipher } = connection;
-  if (http) return { text: "HTTP", color: "#ac2734", title: hostname + " · No TLS" };
+  if (http) return { text: "H", color: "#ac2734", title: hostname + " · HTTP · No TLS" };
   let color = gray;
   if (version) color = version === "1.3" ? "#167647" : "#ac2734";
   return {

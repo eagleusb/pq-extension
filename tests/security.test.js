@@ -29,7 +29,8 @@ test("badge distinguishes older TLS, HTTP and missing metadata", () => {
   assert.match(older.title, /Cipher unavailable/);
   const http = toolbarState(describeConnection("http://example.org"));
   assert.equal(http.color, older.color);
-  assert.equal(http.text, "HTTP");
+  assert.equal(http.text, "H");
+  assert.match(http.title, /HTTP · No TLS/);
   assert.equal(toolbarState(describeConnection(url)).text, "—");
   assert.equal(toolbarState(null).text, "—");
 });

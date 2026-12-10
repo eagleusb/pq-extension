@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "PQC",
   "description": "Inspect the TLS connection and negotiated post-quantum algorithms for the current page.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "browser_specific_settings": {
     "gecko": {
       "id": "pq-extension@eagleusb.com",
