@@ -1,5 +1,13 @@
 ## overview
 
+```mermaid
+flowchart TD
+    page["Open a page in Firefox"] --> inspect["PQC checks the main page’s connection"]
+    inspect --> badge["Toolbar badge shows TLS version, HTTP, or unknown"]
+    badge -->|Hover| cipher["See the negotiated cipher when available"]
+    badge -->|Click| details["See the domain, certificates, and post-quantum details"]
+```
+
 - Pin **PQC** to the Firefox toolbar. Green means TLS 1.3. Red shows an earlier TLS version or `H` for plain HTTP. Gray means connection details are unavailable.
 - Hover for the negotiated cipher suite. Click for the domain, certificate chain, and handshake details.
 - Connection data stays in memory on your device.
