@@ -7,14 +7,18 @@
   <script type="module" src="config.js"></script>
 </head>
 <body>
-  <header><h1>TLS preferences</h1><a href="popup.html">Back</a></header>
+  <header>
+    <img src="icon.svg" width="28" height="28" alt="">
+    <h1>TLS preferences</h1>
+    <a href="popup.html">Back</a>
+  </header>
   <p>Type <code>about:config</code> in the Firefox address bar. Search for a name below to check or toggle its existing Boolean value. If Firefox offers to create it, leave it absent.</p>
-  <section>
+  <section class="panel preference">
     <h2>Standalone ML-KEM-1024 key exchange</h2>
     <code>security.tls.enable_mlkem1024</code>
     <button>Copy name</button>
   </section>
-  <section>
+  <section class="panel preference">
     <h2>ML-DSA handshake signatures</h2>
     <code>security.tls.enable_mldsa</code>
     <button>Copy name</button>

@@ -5,7 +5,7 @@ A Firefox desktop toolbar badge for the current page’s TLS version. Green mean
 ## Try it in Firefox
 
 1. Download the packaged XPI or build it with `bun run package` (run `bun install --frozen-lockfile` first).
-2. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.0.xpi`. Firefox removes the temporary installation on restart.
+2. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.1.xpi`. Firefox removes the temporary installation on restart.
 3. Reload an HTTPS page. Compare the popup’s version and cipher with Firefox’s Page Info → Security. Open another site in a second tab to check that each badge follows its own page.
 4. Try plain HTTP, a redirected page, and an internal page such as `about:preferences`. For an HTTP test, confirm that Firefox actually stayed on HTTP.
 
