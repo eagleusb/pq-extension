@@ -1,9 +1,13 @@
 {
-  "name": "pq-extension",
+  "name": "pqc",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "package": "python3 scripts/package.py"
+    "test": "bun test ./tests",
+    "package": "bun scripts/package.js"
+  },
+  "packageManager": "bun@1.3.11",
+  "devDependencies": {
+    "fflate": "0.8.2"
   }
 }

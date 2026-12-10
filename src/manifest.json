@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "PQ Connection",
+  "name": "PQC",
   "description": "Inspect the TLS connection and negotiated post-quantum algorithms for the current page.",
   "version": "0.1.0",
   "browser_specific_settings": {

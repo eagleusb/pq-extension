@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "bun:test";
 import { describeConnection, toolbarState } from "../src/security.js";
 
 const url = "https://example.org/";

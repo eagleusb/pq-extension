@@ -1,11 +1,11 @@
-# pq-extension
+# PQC
 
-A Firefox desktop toolbar badge for the current page’s TLS version. Green means TLS 1.3, red shows an earlier version or HTTP, and gray means the version is unavailable. Pin **PQ Connection** to the toolbar to see the badge. Hover for the negotiated cipher or click for the certificate chain and separate post-quantum key exchange and handshake signature results.
+A Firefox desktop toolbar badge for the current page’s TLS version. Green means TLS 1.3, red shows an earlier version or HTTP, and gray means the version is unavailable. Pin **PQC** to the toolbar to see the badge. Hover for the negotiated cipher or click for the certificate chain and separate post-quantum key exchange and handshake signature results.
 
 ## Try it in Firefox
 
-1. Download the packaged XPI or build it with `npm run package` (Python 3 required).
-2. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `pq-extension-0.1.0.xpi`. Firefox removes the temporary installation on restart.
+1. Download the packaged XPI or build it with `bun run package` (run `bun install --frozen-lockfile` first).
+2. In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `PQC-0.1.0.xpi`. Firefox removes the temporary installation on restart.
 3. Reload an HTTPS page. Compare the popup’s version and cipher with Firefox’s Page Info → Security. Open another site in a second tab to check that each badge follows its own page.
 4. Try plain HTTP, a redirected page, and an internal page such as `about:preferences`. For an HTTP test, confirm that Firefox actually stayed on HTTP.
 
@@ -17,4 +17,4 @@ The background page inspects top-level HTTP(S) requests, keeping only the curren
 
 ## Development
 
-Edit the browser-native modules under `src/`. Run `npm test` with Node.js 20+ for classification and navigation regression tests. Run `npm run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
+Edit the browser-native modules under `src/`. Use Bun 1.3.11 for dependency management and tasks. Run `bun test` for classification and navigation regression tests. Run `bun run package` for the unsigned XPI under `artifacts/`. The extension uses no runtime dependencies or build-time transpilation.
