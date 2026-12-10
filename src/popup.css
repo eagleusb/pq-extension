@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  font: menu;
+}
+body {
+  width: 23rem;
+  margin: 0;
+  padding: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid GrayText;
+  padding-bottom: .5rem;
+}
+h1 { margin: 0; font-size: 1.2rem; }
+h2 { font-size: 1rem; margin: 1rem 0 .4rem; }
+dl { margin: .4rem 0 1rem; }
+dt { color: GrayText; margin-top: .5rem; }
+dd { margin: 0; font-family: ui-monospace, monospace; }
+summary, button { cursor: pointer; }
+button { display: block; margin-top: .5rem; }
+#feedback:empty { display: none; }
