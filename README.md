@@ -1,1 +1,42 @@
-# pq-extension
+## overview
+
+```mermaid
+flowchart TD
+    page["Open a page in Firefox"] --> inspect["PQC checks the main page’s connection"]
+    inspect --> badge["Toolbar badge shows TLS version, HTTP, or unknown"]
+    badge -->|Hover| cipher["See the negotiated cipher when available"]
+    badge -->|Click| details["See the domain, certificates, and post-quantum details"]
+```
+
+- Pin **PQC** to the Firefox toolbar. Green means TLS 1.3. Red shows an earlier TLS version or `H` for plain HTTP. Gray means connection details are unavailable.
+- Hover for the negotiated cipher suite. Click for the domain, certificate chain, and handshake details.
+- Connection data stays in memory on your device.
+
+## post-quantum
+
+- The popup reports post-quantum key exchange and server handshake signatures separately. Unrecognized algorithms appear as **Unknown** alongside their names.
+- Open **Config** to copy a preference name, then check or toggle its existing value in `about:config`.
+
+```text
+security.tls.enable_mlkem1024
+security.tls.enable_mldsa
+security.tls.enable_kyber
+network.http.http3.enable_kyber
+media.webrtc.enable_pq_hybrid_kex
+```
+
+## development
+
+1. From the repository root, install dependencies, test, and package with Bun 1.4.5.
+
+   ```sh
+   bun install --frozen-lockfile
+   bun run check
+   bun test
+   bun run package
+   ```
+
+   Use `bun run lint` for linting alone and `bun run format` to apply formatting.
+
+2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `artifacts/PQC-0.1.5.xpi`. Reload an HTTPS page to inspect it.
+3. For each release, set the minimum to the Firefox desktop major that was stable six calendar months earlier. Test that major and the latest stable major (151 and 162 for PQC 0.1.5).

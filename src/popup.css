@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px / 1.5 system-ui,
+    sans-serif;
+  --canvas: light-dark(#f5f6fa, #171820);
+  --surface: light-dark(#fff, #20212b);
+  --ink: light-dark(#202131, #f1f1f8);
+  --muted: light-dark(#54596b, #b8bbcc);
+  --border: light-dark(#dce0e9, #3c3e4d);
+  --accent: light-dark(#43439b, #c0bfff);
+  --tint: light-dark(#ededfc, #32314f);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  max-width: 100vw;
+  margin: 0;
+  padding: 14px;
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.3;
+}
+h1 {
+  font-size: 1.15rem;
+}
+h2 {
+  font-size: 1rem;
+}
+#hostname {
+  font-size: 1.3rem;
+}
+
+header a,
+button {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+header a {
+  margin-inline-start: auto;
+  text-decoration: none;
+}
+:is(a, button, summary):hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.panel {
+  margin-block-start: 10px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px 12px;
+  margin: 10px 0 0;
+}
+
+dt,
+p {
+  color: var(--muted);
+}
+dd,
+code {
+  font:
+    0.9rem / 1.55 ui-monospace,
+    monospace;
+}
+dd {
+  margin: 0;
+}
+
+details,
+#chain dl {
+  margin-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 10px;
+}
+
+summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.preference code {
+  display: block;
+  margin: 8px 0;
+}
+#feedback:empty {
+  display: none;
+}
+
+@media (max-width: 300px) {
+  dl {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  dt:not(:first-child) {
+    margin-block-start: 6px;
+  }
+}
