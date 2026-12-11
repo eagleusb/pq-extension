@@ -15,11 +15,14 @@ flowchart TD
 ## post-quantum
 
 - The popup reports post-quantum key exchange and server handshake signatures separately. Unrecognized algorithms appear as **Unknown** alongside their names.
-- Open **Config** to copy either preference, then check or toggle its existing value in `about:config`.
+- Open **Config** to copy a preference name, then check or toggle its existing value in `about:config`.
 
 ```text
 security.tls.enable_mlkem1024
 security.tls.enable_mldsa
+security.tls.enable_kyber
+network.http.http3.enable_kyber
+media.webrtc.enable_pq_hybrid_kex
 ```
 
 ## development
@@ -35,5 +38,5 @@ security.tls.enable_mldsa
 
    Use `bun run lint` for linting alone and `bun run format` to apply formatting.
 
-2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `artifacts/PQC-0.1.4.xpi`. Reload an HTTPS page to inspect it.
-3. For each release, set the minimum to the Firefox desktop major that was stable six calendar months earlier. Test that major and the latest stable major (151 and 162 for PQC 0.1.4).
+2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `artifacts/PQC-0.1.5.xpi`. Reload an HTTPS page to inspect it.
+3. For each release, set the minimum to the Firefox desktop major that was stable six calendar months earlier. Test that major and the latest stable major (151 and 162 for PQC 0.1.5).
