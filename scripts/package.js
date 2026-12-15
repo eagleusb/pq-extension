@@ -22,7 +22,22 @@ const bundle = await Bun.build({
 });
 if (!bundle.success) throw new AggregateError(bundle.logs, "UI bundle failed");
 files["components.js"] = new Uint8Array(await bundle.outputs[0].arrayBuffer());
+files["fonts/geist.woff2"] = await Bun.file(
+  join(
+    root,
+    "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  ),
+).bytes();
+files["fonts/geist-mono.woff2"] = await Bun.file(
+  join(
+    root,
+    "node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2",
+  ),
+).bytes();
+
 for (const license of [
+  "@fontsource-variable/geist/LICENSE",
+  "@fontsource/geist-mono/LICENSE",
   "@awesome.me/webawesome/LICENSE.md",
   "lit/LICENSE",
   "lit-html/LICENSE",
