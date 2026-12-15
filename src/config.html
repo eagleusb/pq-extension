@@ -4,44 +4,74 @@
     <meta charset="utf-8">
     <title>Post-quantum preferences</title>
     <link rel="stylesheet" href="popup.css">
+    <script type="module" src="components.js"></script>
     <script type="module" src="config.js"></script>
   </head>
   <body>
     <header>
-      <img src="icon.svg" width="28" height="28" alt="">
-      <h1>Post-quantum preferences</h1>
-      <a href="popup.html">Back</a>
+      <img src="icon.svg" width="26" height="26" alt="">
+      <strong>PQC</strong>
+      <h1>Config</h1>
+      <wa-button href="popup.html" size="s"
+        ><svg slot="start" aria-hidden="true"><use href="icons.svg#back" /></svg
+        >Back</wa-button
+      >
     </header>
-    <p>
-      Type <code>about:config</code> in the Firefox address bar. Search for a
-      name below to check or toggle its existing Boolean value. If Firefox
-      offers to create it, leave it absent.
-    </p>
-    <section class="panel preference">
-      <h2>Standalone ML-KEM-1024 key exchange</h2>
-      <code>security.tls.enable_mlkem1024</code>
-      <button type="button">Copy name</button>
-    </section>
-    <section class="panel preference">
-      <h2>ML-DSA handshake signatures</h2>
-      <code>security.tls.enable_mldsa</code>
-      <button type="button">Copy name</button>
-    </section>
-    <section class="panel preference">
-      <h2>TLS hybrid key exchange</h2>
-      <code>security.tls.enable_kyber</code>
-      <button type="button">Copy name</button>
-    </section>
-    <section class="panel preference">
-      <h2>HTTP/3 hybrid key exchange</h2>
-      <code>network.http.http3.enable_kyber</code>
-      <button type="button">Copy name</button>
-    </section>
-    <section class="panel preference">
-      <h2>WebRTC hybrid key exchange</h2>
-      <code>media.webrtc.enable_pq_hybrid_kex</code>
-      <button type="button">Copy name</button>
-    </section>
-    <p id="feedback" role="status"></p>
+    <main>
+      <section class="panel settings">
+        <h2>
+          <svg aria-hidden="true"><use href="icons.svg#settings" /></svg>Firefox
+          settings
+          <a id="open" href="about:config" target="_blank" rel="noopener"
+            >Open about:config<svg aria-hidden="true">
+              <use href="icons.svg#external" />
+            </svg></a
+          >
+        </h2>
+        <div id="fallback" hidden>
+          Firefox blocks direct access. Paste <code>about:config</code> into the
+          address bar and press Enter.
+          <button type="button" id="new-tab">
+            Copy address and open new tab
+          </button>
+        </div>
+        <p>
+          Copy a preference name and search for it in Firefox. Only toggle
+          existing Boolean values. Leave missing preferences unset.
+        </p>
+        <template id="copy-button">
+          <button type="button">
+            <svg aria-hidden="true"><use href="icons.svg#copy" /></svg>
+          </button>
+        </template>
+        <ul aria-label="Firefox preference names">
+          <li>
+            <strong title="Standalone ML-KEM-1024 key exchange">ML-KEM</strong
+            ><code>security.tls.enable_mlkem1024</code>
+          </li>
+          <li>
+            <strong title="ML-DSA handshake signatures">ML-DSA</strong
+            ><code>security.tls.enable_mldsa</code>
+          </li>
+          <li>
+            <strong title="TLS hybrid key exchange">TLS</strong
+            ><code>security.tls.enable_kyber</code>
+          </li>
+          <li>
+            <strong title="HTTP/3 hybrid key exchange">HTTP/3</strong
+            ><code>network.http.http3.enable_kyber</code>
+          </li>
+          <li>
+            <strong title="WebRTC hybrid key exchange">WebRTC</strong
+            ><code>media.webrtc.enable_pq_hybrid_kex</code>
+          </li>
+        </ul>
+        <button type="button" id="copy-all">
+          <svg aria-hidden="true"><use href="icons.svg#copy" /></svg>Copy all
+          names
+        </button>
+      </section>
+      <p id="feedback" role="status"></p>
+    </main>
   </body>
 </html>
