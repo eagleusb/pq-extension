@@ -12,10 +12,26 @@ flowchart TD
 - Hover for the negotiated cipher suite. Click for the domain, certificate chain, and handshake details.
 - Connection data stays in memory on your device.
 
+## screenshots
+
+PQC in light and dark modes. The connection details use sample data. Select either image to view it at full size.
+
+<p align="center">
+  <a href="assets/screenshots/popup-themes.png">
+    <img src="assets/screenshots/popup-themes.png" alt="PQC connection details in light and dark modes showing TLS, post-quantum protection, and the server certificate" width="720">
+  </a>
+</p>
+
+<p align="center">
+  <a href="assets/screenshots/config-themes.png">
+    <img src="assets/screenshots/config-themes.png" alt="PQC Config in light and dark modes with all five Firefox preferences grouped in one block" width="720">
+  </a>
+</p>
+
 ## post-quantum
 
 - The popup reports post-quantum key exchange and server handshake signatures separately. Unrecognized algorithms appear as **Unknown** alongside their names.
-- Open **Config** to copy a preference name, then check or toggle its existing value in `about:config`.
+- Open **Config** and choose **Open about:config**. If Firefox blocks direct access, use **Copy address and open new tab**, then paste and press Enter. Reopen Config to copy any preference name and search for its existing value.
 
 ```text
 security.tls.enable_mlkem1024

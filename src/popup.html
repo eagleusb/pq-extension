@@ -4,30 +4,51 @@
     <meta charset="utf-8">
     <title>PQC</title>
     <link rel="stylesheet" href="popup.css">
+    <script type="module" src="components.js"></script>
     <script type="module" src="popup.js"></script>
   </head>
   <body>
     <header>
-      <img src="icon.svg" width="28" height="28" alt="">
+      <img src="icon.svg" width="26" height="26" alt="">
+      <strong>PQC</strong>
       <h1>Connection details</h1>
-      <a href="config.html">Config</a>
+      <wa-button href="config.html" size="s">
+        <svg slot="start" aria-hidden="true">
+          <use href="icons.svg#settings" />
+        </svg
+        >Config
+      </wa-button>
     </header>
     <p id="status" role="status">Reading connection…</p>
     <main hidden>
       <section class="panel">
-        <h2 id="hostname">Host</h2>
+        <h2 class="host">
+          <svg aria-hidden="true"><use href="icons.svg#globe" /></svg>
+          <span id="hostname">Host</span>
+          <wa-badge id="protocol"></wa-badge>
+        </h2>
         <dl id="connection"></dl>
       </section>
       <div id="tls">
         <section class="panel">
-          <h2>Post-quantum protection</h2>
+          <h2>
+            <svg aria-hidden="true"><use href="icons.svg#shield" /></svg
+            >Post-quantum protection
+          </h2>
           <dl id="algorithms"></dl>
         </section>
         <section class="panel">
-          <h2>Server certificate</h2>
+          <h2>
+            <svg aria-hidden="true"><use href="icons.svg#certificate" /></svg
+            >Server certificate
+          </h2>
           <div id="leaf"></div>
           <details id="chain" hidden>
-            <summary>Certificate chain</summary>
+            <summary>
+              Certificate chain<svg aria-hidden="true">
+                <use href="icons.svg#down" />
+              </svg>
+            </summary>
           </details>
         </section>
       </div>

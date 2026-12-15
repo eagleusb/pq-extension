@@ -4,6 +4,22 @@ function addField(list, label, value) {
   const description = document.createElement("dd");
   description.textContent = value ?? "Unavailable";
   list.append(term, description);
+  return description;
+}
+
+function addAlgorithm(list, label, result) {
+  const separator = result.indexOf(" · ");
+  const answer = separator === -1 ? result : result.slice(0, separator);
+  const field = addField(
+    list,
+    label,
+    separator === -1 ? "" : result.slice(separator + 3),
+  );
+  const badge = document.createElement("wa-badge");
+  badge.textContent = answer;
+  badge.dataset.tone =
+    answer === "Yes" ? "positive" : answer === "No" ? "negative" : "neutral";
+  field.append(badge);
 }
 
 function formatDate(timestamp) {
@@ -17,7 +33,11 @@ function certificateDetails(certificate) {
   addField(list, "Issuer", certificate.issuer);
   addField(list, "Valid from", formatDate(certificate.validity?.start));
   addField(list, "Valid until", formatDate(certificate.validity?.end));
-  addField(list, "SHA-256 fingerprint", certificate.fingerprint?.sha256);
+  addField(
+    list,
+    "SHA-256 fingerprint",
+    certificate.fingerprint?.sha256,
+  ).className = "fingerprint";
   return list;
 }
 
@@ -48,16 +68,26 @@ async function showConnection() {
   document.querySelector("main").hidden = false;
   document.querySelector("#hostname").textContent = page.hostname;
   const fields = document.querySelector("#connection");
+  const protocol = document.querySelector("#protocol");
   if (page.http) {
-    addField(fields, "Protocol", "HTTP · No TLS");
+    protocol.textContent = "HTTP · No TLS";
+    protocol.dataset.tone = "negative";
+    fields.hidden = true;
     document.querySelector("#tls").hidden = true;
     return;
   }
-  addField(fields, "TLS version", page.version);
+  protocol.textContent = page.version
+    ? `TLS ${page.version}`
+    : "TLS version unavailable";
+  protocol.dataset.tone = !page.version
+    ? "neutral"
+    : page.version === "1.3"
+      ? "positive"
+      : "negative";
   addField(fields, "Cipher suite", page.cipher);
   const algorithms = document.querySelector("#algorithms");
-  addField(algorithms, "Key exchange", page.keyExchange);
-  addField(algorithms, "Server handshake signature", page.signature);
+  addAlgorithm(algorithms, "Key exchange", page.keyExchange);
+  addAlgorithm(algorithms, "Server signature", page.signature);
   renderCertificates(page.certificates);
 }
 
