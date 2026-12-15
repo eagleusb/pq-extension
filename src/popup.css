@@ -1,7 +1,22 @@
+@font-face {
+  font-family: Geist;
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   font:
-    13px / 1.45 system-ui,
+    13px / 1.45 Geist,
+    system-ui,
     sans-serif;
   --canvas: light-dark(#f7f8fa, #101114);
   --surface: light-dark(white, #191a1f);
@@ -81,7 +96,8 @@ button {
   border-radius: 7px;
   padding: 6px 10px;
   font:
-    550 12px / 1.4 system-ui,
+    550 12px / 1.4 Geist,
+    system-ui,
     sans-serif;
   gap: 6px;
   cursor: pointer;
@@ -113,7 +129,7 @@ main,
 h2 {
   margin: 0 0 11px;
   font-size: 14px;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: -0.2px;
 }
 h2 > svg {
@@ -122,7 +138,7 @@ h2 > svg {
   height: 18px;
 }
 .host {
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: -0.4px;
   flex-wrap: wrap;
 }
@@ -153,7 +169,8 @@ code {
   margin: 0;
   color: var(--ink);
   font:
-    12px / 1.5 ui-monospace,
+    12px / 1.5 "Geist Mono",
+    ui-monospace,
     monospace;
 }
 #algorithms dd {
@@ -171,7 +188,8 @@ wa-badge {
   padding: 4px 8px;
   border-radius: 6px;
   font:
-    600 12px / 1.15 system-ui,
+    600 12px / 1.15 Geist,
+    system-ui,
     sans-serif;
   letter-spacing: 0;
   background: var(--canvas);
@@ -202,7 +220,8 @@ dt:has(+ .fingerprint),
   grid-column: 1 / -1;
 }
 .fingerprint {
-  max-width: 48ch;
+  font-size: 11px;
+  max-width: 48.5ch;
   margin-top: -4px;
 }
 summary,

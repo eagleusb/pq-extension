@@ -15,6 +15,8 @@
     "fflate": "^0.8.2"
   },
   "dependencies": {
-    "@awesome.me/webawesome": "^3.16.0"
+    "@awesome.me/webawesome": "^3.16.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1"
   }
 }
