@@ -15,7 +15,8 @@ function addAlgorithm(list, label, result) {
     label,
     separator === -1 ? "" : result.slice(separator + 3),
   );
-  const badge = document.createElement("wa-badge");
+  const badge = document.createElement("span");
+  badge.className = "badge";
   badge.textContent = answer;
   badge.dataset.tone =
     answer === "Yes" ? "positive" : answer === "No" ? "negative" : "neutral";
@@ -154,16 +155,10 @@ async function showConnection() {
 }
 
 // Firefox sizes the popup from its contents. Reveal it once the initial
-// layout has its connection details, component markup, and final fonts.
+// layout has its connection details and final fonts.
 await Promise.allSettled([
   document.fonts.load("13px Geist"),
   document.fonts.load('12px "Geist Mono"'),
   showConnection(),
 ]);
-await Promise.allSettled(
-  Array.from(
-    document.querySelectorAll("wa-button, wa-badge"),
-    (component) => component.updateComplete,
-  ),
-);
 document.body.classList.remove("popup-loading");
