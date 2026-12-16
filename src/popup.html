@@ -18,7 +18,6 @@
       crossorigin
     >
     <link rel="stylesheet" href="popup.css">
-    <script type="module" src="components.js"></script>
     <script type="module" src="popup.js"></script>
   </head>
   <body class="popup-loading">
@@ -26,12 +25,12 @@
       <img src="icon.svg" width="26" height="26" alt="">
       <strong>PQC</strong>
       <h1>Connection Details</h1>
-      <wa-button href="config.html" size="s">
-        <svg slot="start" aria-hidden="true">
+      <a class="button" href="config.html">
+        <svg aria-hidden="true">
           <use href="icons.svg#settings" />
         </svg
         >Config
-      </wa-button>
+      </a>
     </header>
     <p id="status" role="status"></p>
     <main hidden>
@@ -39,7 +38,7 @@
         <h2 class="host">
           <svg aria-hidden="true"><use href="icons.svg#globe" /></svg>
           <span id="hostname">Host</span>
-          <wa-badge id="protocol"></wa-badge>
+          <span class="badge" id="protocol"></span>
         </h2>
         <dl id="connection"></dl>
       </section>

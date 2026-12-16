@@ -89,12 +89,12 @@ h1 {
   font-weight: 500;
 }
 
-wa-button,
+.button,
 #protocol,
 #open {
   margin-left: auto;
 }
-wa-button::part(base),
+.button,
 button {
   background: var(--surface);
   color: var(--ink);
@@ -108,10 +108,12 @@ button {
   gap: 6px;
   cursor: pointer;
   box-shadow: 0 1px 2px #00000008;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
 }
 
-:is(a, button, summary):focus-visible,
-wa-button:focus-within {
+:is(a, button, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -193,7 +195,10 @@ code {
 #connection dd {
   text-align: right;
 }
-wa-badge {
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   padding: 4px 8px;
   border-radius: 6px;
@@ -202,14 +207,16 @@ wa-badge {
     system-ui,
     sans-serif;
   letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
   background: var(--canvas);
   color: var(--muted);
 }
-wa-badge[data-tone="positive"] {
+.badge[data-tone="positive"] {
   color: light-dark(#096544, #70e4b7);
   background: light-dark(#def7ec, #143a30);
 }
-wa-badge[data-tone="negative"] {
+.badge[data-tone="negative"] {
   color: light-dark(#a32a39, #ffa2ad);
   background: light-dark(#ffebee, #47212b);
 }
@@ -350,7 +357,7 @@ details[open] svg {
     text-align: left;
   }
 }
-wa-button:hover::part(base),
+.button:hover,
 button:hover,
 summary:hover {
   color: var(--accent);
