@@ -1,4 +1,4 @@
-## overview
+## Overview
 
 ```mermaid
 flowchart TD
@@ -12,26 +12,26 @@ flowchart TD
 - Hover for the negotiated cipher suite. Click for the domain, certificate chain, and handshake details.
 - Connection data stays in memory on your device.
 
-## screenshots
+## Screenshots
 
 PQC in light and dark modes. The connection details use sample data. Select either image to view it at full size.
 
 <p align="center">
   <a href="assets/screenshots/popup-themes.png">
-    <img src="assets/screenshots/popup-themes.png" alt="PQC connection details in light and dark modes showing TLS, post-quantum protection, and the server certificate" width="720">
+    <img src="assets/screenshots/popup-themes.png" alt="PQC connection details in light and dark modes showing TLS, post-quantum protection, and the CT Logs arrow next to the certificate subject" width="720">
   </a>
 </p>
 
 <p align="center">
   <a href="assets/screenshots/config-themes.png">
-    <img src="assets/screenshots/config-themes.png" alt="PQC Config in light and dark modes with all five Firefox preferences grouped in one block" width="720">
+    <img src="assets/screenshots/config-themes.png" alt="PQC Config in light and dark modes with five stacked Firefox preference rows and aligned copy buttons" width="720">
   </a>
 </p>
 
-## post-quantum
+## Post-Quantum
 
 - The popup reports post-quantum key exchange and server handshake signatures separately. Unrecognized algorithms appear as **Unknown** alongside their names.
-- Open **Config** and choose **Open about:config**. If Firefox blocks direct access, use **Copy address and open new tab**, then paste and press Enter. Reopen Config to copy any preference name and search for its existing value.
+- Open **Config** and choose **Open about:config**. If Firefox blocks direct access, use **Copy Address and Open New Tab**, then paste and press Enter. Reopen Config to copy any preference name and search for its existing value.
 
 ```text
 security.tls.enable_mlkem1024
@@ -41,7 +41,7 @@ network.http.http3.enable_kyber
 media.webrtc.enable_pq_hybrid_kex
 ```
 
-## development
+## Development
 
 1. From the repository root, install dependencies, test, and package with Bun 1.4.5.
 
