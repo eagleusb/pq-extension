@@ -36,12 +36,18 @@
 }
 
 body {
-  width: 484px;
-  max-width: 100vw;
+  width: 560px;
+  /* Firefox measures the body to size the popup. Keep its preferred width
+     independent of the popup's temporary viewport. */
+  max-width: 100%;
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+.popup-loading > * {
+  visibility: hidden;
 }
 
 header,
@@ -173,6 +179,10 @@ code {
     ui-monospace,
     monospace;
 }
+#algorithms {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+}
 #algorithms dd {
   display: flex;
   justify-content: flex-end;
@@ -255,9 +265,24 @@ details[open] svg {
 #open:hover {
   text-decoration: underline;
 }
-#open svg {
+#open svg,
+#ct-logs svg {
   width: 14px;
   height: 14px;
+}
+#ct-logs {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 4px;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 5px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#ct-logs:hover {
+  background: var(--tint);
 }
 .settings h2 {
   flex-wrap: wrap;
@@ -271,9 +296,13 @@ details[open] svg {
 }
 .settings li {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) auto;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
   align-items: center;
+  padding: 6px 4px;
+}
+.settings li + li {
+  border-top: 1px solid var(--border);
 }
 .settings strong {
   font-size: 12px;
@@ -284,6 +313,8 @@ details[open] svg {
   user-select: all;
 }
 :where(.settings li) button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   color: var(--muted);
   padding: 7px;
   background: transparent;
@@ -292,17 +323,6 @@ details[open] svg {
 }
 #copy-all {
   margin-left: auto;
-}
-@media (max-width: 430px) {
-  .settings li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 4px;
-    padding-block: 4px;
-  }
-  .settings li button {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
 }
 #feedback {
   text-align: center;
@@ -319,18 +339,14 @@ details[open] svg {
 }
 
 @media (max-width: 420px) {
-  dl {
+  dl:not(#algorithms) {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
-  dt:not(:first-child) {
+  dl:not(#algorithms) > dt:not(:first-child) {
     margin-top: 6px;
   }
-  #algorithms dd {
-    justify-content: space-between;
-  }
-  #connection dd,
-  #algorithms dd {
+  #connection dd {
     text-align: left;
   }
 }

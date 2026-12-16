@@ -3,15 +3,29 @@
   <head>
     <meta charset="utf-8">
     <title>PQC</title>
+    <link
+      rel="preload"
+      href="fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="fonts/geist-mono.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
     <link rel="stylesheet" href="popup.css">
     <script type="module" src="components.js"></script>
     <script type="module" src="popup.js"></script>
   </head>
-  <body>
+  <body class="popup-loading">
     <header>
       <img src="icon.svg" width="26" height="26" alt="">
       <strong>PQC</strong>
-      <h1>Connection details</h1>
+      <h1>Connection Details</h1>
       <wa-button href="config.html" size="s">
         <svg slot="start" aria-hidden="true">
           <use href="icons.svg#settings" />
@@ -19,7 +33,7 @@
         >Config
       </wa-button>
     </header>
-    <p id="status" role="status">Reading connection…</p>
+    <p id="status" role="status"></p>
     <main hidden>
       <section class="panel">
         <h2 class="host">
@@ -33,19 +47,34 @@
         <section class="panel">
           <h2>
             <svg aria-hidden="true"><use href="icons.svg#shield" /></svg
-            >Post-quantum protection
+            >Post-Quantum Protection
           </h2>
           <dl id="algorithms"></dl>
         </section>
         <section class="panel">
           <h2>
             <svg aria-hidden="true"><use href="icons.svg#certificate" /></svg
-            >Server certificate
+            >Server Certificate
           </h2>
+          <template id="ct-logs-link">
+            <a
+              id="ct-logs"
+              href="https://ctlogs.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Search CT Logs"
+              title="Search CT Logs"
+            >
+              <svg>
+                <title>Search CT Logs</title>
+                <use href="icons.svg#external" />
+              </svg>
+            </a>
+          </template>
           <div id="leaf"></div>
           <details id="chain" hidden>
             <summary>
-              Certificate chain<svg aria-hidden="true">
+              Certificate Chain<svg aria-hidden="true">
                 <use href="icons.svg#down" />
               </svg>
             </summary>
