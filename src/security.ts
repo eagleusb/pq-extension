@@ -1,3 +1,5 @@
+import type { Connection, SecurityInfo } from "./types.ts";
+
 // Firefox names these algorithms in nsNSSCallbacks.cpp and EnabledSignatureSchemes.h.
 const KEY_EXCHANGE = {
   Yes: [
@@ -28,17 +30,27 @@ const SIGNATURE = {
   ],
 };
 
-function classify(name, algorithms) {
-  if (!name) return "Unknown";
+function classify(
+  name: string | undefined,
+  algorithms: Record<string, string[]>,
+) {
+  if (!name) {
+    return "Unknown";
+  }
   for (const [answer, names] of Object.entries(algorithms)) {
-    if (names.includes(name)) return `${answer} · ${name}`;
+    if (names.includes(name)) {
+      return `${answer} · ${name}`;
+    }
   }
   return `Unknown · ${name}`;
 }
 
-export function describeConnection(url, info = {}) {
+export function describeConnection(
+  url: string,
+  info: SecurityInfo = {},
+): Connection {
   const { hostname, protocol } = new URL(url);
-  const versions = {
+  const versions: Record<string, string> = {
     TLSv1: "1.0",
     "TLSv1.1": "1.1",
     "TLSv1.2": "1.2",
@@ -47,7 +59,7 @@ export function describeConnection(url, info = {}) {
   return {
     hostname,
     http: protocol === "http:",
-    version: versions[info.protocolVersion] ?? null,
+    version: versions[info.protocolVersion ?? ""] ?? null,
     cipher: info.cipherSuite,
     keyExchange: classify(info.keaGroupName, KEY_EXCHANGE),
     signature: classify(info.signatureSchemeName, SIGNATURE),
@@ -55,19 +67,23 @@ export function describeConnection(url, info = {}) {
   };
 }
 
-export function toolbarState(connection) {
+export function toolbarState(connection: Connection | null) {
   const gray = "#525866";
-  if (!connection)
+  if (!connection) {
     return { text: "—", color: gray, title: "TLS details unavailable" };
+  }
   const { hostname, http, version, cipher } = connection;
-  if (http)
+  if (http) {
     return {
       text: "H",
       color: "#ac2734",
       title: `${hostname} · HTTP · No TLS`,
     };
+  }
   let color = gray;
-  if (version) color = version === "1.3" ? "#167647" : "#ac2734";
+  if (version) {
+    color = version === "1.3" ? "#167647" : "#ac2734";
+  }
   return {
     text: version ?? "—",
     color,

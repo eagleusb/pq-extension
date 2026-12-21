@@ -1,6 +1,6 @@
 import { test } from "bun:test";
 import assert from "node:assert/strict";
-import { describeConnection, toolbarState } from "../src/security.js";
+import { describeConnection, toolbarState } from "../src/security.ts";
 
 const url = "https://example.org/";
 const tls = {

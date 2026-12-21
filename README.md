@@ -47,10 +47,15 @@ media.webrtc.enable_pq_hybrid_kex
 
    ```sh
    bun install --frozen-lockfile
+   bun run typecheck
    bun run check
    bun test
    bun run package
    ```
+
+   `typecheck` checks TypeScript; `check` runs Biome and type checking. Firefox loads the generated XPI, so run `bun run package` again and reload the temporary add-on after changes.
+
+   Packaging uses the current Git commit and UTC build time for the Config footer. Set `SOURCE_DATE_EPOCH` to a fixed Unix timestamp in seconds for reproducible builds.
 
    Use `bun run lint` for linting alone and `bun run format` to apply formatting.
 

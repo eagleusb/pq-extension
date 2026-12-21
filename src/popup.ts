@@ -1,4 +1,7 @@
-function addField(list, label, value) {
+import { element } from "./dom.ts";
+import type { Certificate, Connection, ConnectionMessage } from "./types.ts";
+
+function addField(list: HTMLElement, label: string, value?: string) {
   const term = document.createElement("dt");
   term.textContent = label;
   const description = document.createElement("dd");
@@ -7,7 +10,7 @@ function addField(list, label, value) {
   return description;
 }
 
-function addAlgorithm(list, label, result) {
+function addAlgorithm(list: HTMLElement, label: string, result: string) {
   const separator = result.indexOf(" · ");
   const answer = separator === -1 ? result : result.slice(0, separator);
   const field = addField(
@@ -23,12 +26,17 @@ function addAlgorithm(list, label, result) {
   field.append(badge);
 }
 
-function formatDate(timestamp) {
-  if (!Number.isFinite(timestamp)) return;
+function formatDate(timestamp?: number) {
+  if (timestamp === undefined || !Number.isFinite(timestamp)) {
+    return;
+  }
   return new Date(timestamp).toUTCString();
 }
 
-function certificateDetails(certificate, subjectLink) {
+function certificateDetails(
+  certificate: Certificate,
+  subjectLink?: HTMLElement,
+) {
   const list = document.createElement("dl");
   const subject = addField(list, "Subject", certificate.subject);
 
@@ -47,7 +55,7 @@ function certificateDetails(certificate, subjectLink) {
   return list;
 }
 
-function certificateCommonName(subject) {
+function certificateCommonName(subject: string) {
   // Match whole attributes so commas and plus signs inside values stay intact.
   const attributes =
     /(?:^|[,;+])\s*([\w.]+)\s*=\s*("(?:\\.|[^"\\])*"|(?:\\.|[^",;+\\])*)/gs;
@@ -75,39 +83,46 @@ function certificateCommonName(subject) {
   }
 }
 
-function renderCertificates([leaf, ...issuers]) {
-  const container = document.querySelector("#leaf");
+function renderCertificates([leaf, ...issuers]: Certificate[]) {
+  const container = element("#leaf");
   if (!leaf) {
     container.textContent = "Certificate unavailable";
     return;
   }
   const commonName = certificateCommonName(leaf.subject ?? "");
-  let link;
+  let link: HTMLAnchorElement | undefined;
 
   if (commonName) {
     const url = new URL("https://ctlogs.dev/search");
     url.searchParams.set("q", commonName);
-    link = document
-      .querySelector("#ct-logs-link")
-      .content.firstElementChild.cloneNode(true);
+    const clone =
+      element<HTMLTemplateElement>(
+        "#ct-logs-link",
+      ).content.firstElementChild?.cloneNode(true);
+    if (!(clone instanceof HTMLAnchorElement)) {
+      throw new Error("Missing certificate link");
+    }
+    link = clone;
     link.href = url.href;
   }
 
   container.append(certificateDetails(leaf, link));
-  const chain = document.querySelector("#chain");
-  for (const issuer of issuers) chain.append(certificateDetails(issuer));
+  const chain = element("#chain");
+  for (const issuer of issuers) {
+    chain.append(certificateDetails(issuer));
+  }
   chain.hidden = issuers.length === 0;
 }
 
-function renderConnection(page) {
-  document.querySelector("#hostname").textContent = page.hostname;
-  const fields = document.querySelector("#connection");
-  const protocol = document.querySelector("#protocol");
+function renderConnection(page: Connection) {
+  element("#hostname").textContent = page.hostname;
+  const fields = element("#connection");
+  const protocol = element("#protocol");
   if (page.http) {
     protocol.textContent = "HTTP · No TLS";
     protocol.dataset.tone = "negative";
     fields.hidden = true;
-    document.querySelector("#tls").hidden = true;
+    element("#tls").hidden = true;
     return;
   }
   protocol.textContent = page.version
@@ -119,28 +134,76 @@ function renderConnection(page) {
       ? "positive"
       : "negative";
   addField(fields, "Cipher Suite", page.cipher);
-  const algorithms = document.querySelector("#algorithms");
+  const algorithms = element("#algorithms");
   addAlgorithm(algorithms, "Key Exchange", page.keyExchange);
   addAlgorithm(algorithms, "Server Signature", page.signature);
   renderCertificates(page.certificates);
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isCertificate(value: unknown): value is Certificate {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  const { subject, issuer, validity, fingerprint } = value;
+  if (validity !== undefined && !isRecord(validity)) {
+    return false;
+  }
+
+  if (fingerprint !== undefined && !isRecord(fingerprint)) {
+    return false;
+  }
+
+  return (
+    (subject === undefined || typeof subject === "string") &&
+    (issuer === undefined || typeof issuer === "string") &&
+    (validity === undefined ||
+      ((validity.start === undefined || typeof validity.start === "number") &&
+        (validity.end === undefined || typeof validity.end === "number"))) &&
+    (fingerprint === undefined ||
+      fingerprint.sha256 === undefined ||
+      typeof fingerprint.sha256 === "string")
+  );
+}
+
+function isConnection(value: unknown): value is Connection {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return (
+    typeof value.hostname === "string" &&
+    typeof value.http === "boolean" &&
+    (value.version === null || typeof value.version === "string") &&
+    (value.cipher === undefined || typeof value.cipher === "string") &&
+    typeof value.keyExchange === "string" &&
+    typeof value.signature === "string" &&
+    Array.isArray(value.certificates) &&
+    value.certificates.every(isCertificate)
+  );
+}
+
 async function showConnection() {
-  const status = document.querySelector("#status");
+  const status = element("#status");
 
   try {
     const [tab] = await browser.tabs.query({
       active: true,
       currentWindow: true,
     });
-    const page =
-      tab &&
-      (await browser.runtime.sendMessage({
-        type: "connection",
-        tabId: tab.id,
-      }));
+    const page: unknown =
+      tab?.id !== undefined
+        ? await browser.runtime.sendMessage({
+            type: "connection",
+            tabId: tab.id,
+          } satisfies ConnectionMessage)
+        : null;
 
-    if (!page) {
+    if (!isConnection(page)) {
       status.textContent =
         "TLS details unavailable. Reload an HTTP or HTTPS page to inspect its connection.";
       return;
@@ -148,7 +211,7 @@ async function showConnection() {
 
     renderConnection(page);
     status.hidden = true;
-    document.querySelector("main").hidden = false;
+    element("main").hidden = false;
   } catch {
     status.textContent = "Unable to read this tab’s connection.";
   }
